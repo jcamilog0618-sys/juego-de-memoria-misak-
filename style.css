@@ -1,0 +1,332 @@
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-image: url('imagenes/fondo.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.score-container {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    flex-wrap: wrap; /* Por si la pantalla es muy pequeña */
+    gap: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    padding: 10px 30px;
+    border-radius: 50px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+    z-index: 50;
+}
+
+.score-box, .combo-box, .timer-box {
+    display: flex;
+    align-items: center;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+#timer {
+    color: #ffd700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.8), 2px 2px 4px rgba(0, 0, 0, 0.8);
+    font-weight: bold;
+    margin-right: 2px;
+}
+
+#score {
+    color: #ffd700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.8), 2px 2px 4px rgba(0, 0, 0, 0.8);
+    font-weight: bold;
+}
+
+#streak {
+    color: #ffd700;
+    margin-left: 5px;
+}
+
+.memory-game {
+    display: grid;
+    grid-template-columns: repeat(4, 110px);
+    gap: 15px;
+    perspective: 1000px;
+}
+
+.card {
+    width: 110px;
+    height: 150px;
+    position: relative;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    border-radius: 8px;
+}
+
+.card.flipped {
+    transform: rotateY(180deg);
+}
+
+.card .symbol, .card::before {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Back of the card */
+.card::before {
+    content: "";
+    background-color: #003366; /* Azul oscuro clásico (Navy blue) */
+    background-image: url('imagenes/pluma.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 70%;
+    z-index: 2;
+}
+
+/* Front of the card (the image) */
+.card .symbol {
+    background-color: transparent;
+    transform: rotateY(180deg);
+}
+
+.card .symbol img {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+}
+
+.victory-message {
+    position: fixed;
+    top: -100px; /* Esconde arriba al inicio */
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(66, 165, 245, 0.95);
+    color: white;
+    padding: 15px 30px;
+    border-radius: 20px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    z-index: 1000;
+    transition: top 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    border: 3px solid white;
+    text-transform: uppercase;
+    width: auto;
+    white-space: nowrap;
+}
+
+.victory-message.show {
+    top: 20px; /* Baja para mostrarse */
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: translateX(-50%) scale(1); }
+    50% { transform: translateX(-50%) scale(1.05); }
+    100% { transform: translateX(-50%) scale(1); }
+}
+
+.game-over-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    backdrop-filter: blur(5px);
+}
+
+.game-over-overlay.show {
+    display: flex;
+}
+
+.game-over-content {
+    text-align: center;
+    color: white;
+    background: #2c3e50;
+    padding: 40px;
+    border-radius: 20px;
+    border: 4px solid #ff4d4d;
+    box-shadow: 0 0 30px rgba(255, 77, 77, 0.5);
+}
+
+.game-over-content h1 {
+    font-size: 3rem;
+    margin: 0;
+    color: #ff4d4d;
+    text-shadow: 0 0 10px rgba(255,10,10,0.8);
+}
+
+.game-over-content button {
+    margin-top: 20px;
+    padding: 10px 25px;
+    font-size: 1.2rem;
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.game-over-content button:hover {
+    transform: scale(1.1);
+    background: #ff3333;
+}
+
+/* --- Layout Principal --- */
+.main-layout {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    max-width: 1000px;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.game-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* --- Leaderboard Styles --- */
+.leaderboard-section {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(44, 62, 80, 0.85);
+    backdrop-filter: blur(10px);
+    border: 3px solid #ffd700;
+    border-radius: 20px;
+    padding: 20px 30px;
+    color: white;
+    min-width: 220px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    z-index: 50;
+}
+
+.leaderboard-section h2 {
+    margin-top: 0;
+    text-align: center;
+    color: #ffd700;
+    font-size: 1.8rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+    border-bottom: 2px solid #ffd700;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+#leaderboard-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#leaderboard-list li {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    border-bottom: 1px dashed rgba(255,255,255,0.3);
+    padding-bottom: 8px;
+    color: #e0e0e0;
+}
+
+#leaderboard-list li:first-child {
+    color: #ffd700;
+    font-size: 1.5rem;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+#leaderboard-list li span.score-val {
+    color: #ffd700;
+}
+
+/* --- Responsive para Móviles (Smartphones y Tablets) --- */
+@media (max-width: 800px) {
+    /* Devolver los paneles de récord y puntajes al flujo normal para que no se encima de las cartas */
+    .score-container, .leaderboard-section {
+        position: relative;
+        top: auto;
+        left: auto;
+        right: auto;
+        width: 90%;
+        margin: 10px auto;
+        justify-content: center;
+        padding: 10px 15px;
+        max-width: 400px;
+    }
+
+    .score-container {
+        font-size: 1rem;
+        gap: 15px;
+        border-radius: 20px;
+    }
+
+    .main-layout {
+        flex-direction: column;
+        align-items: center;
+        padding: 10px;
+        gap: 20px;
+    }
+
+    /* Achicar las cartas para que entren perfectamente en una pantalla móvil */
+    .memory-game {
+        grid-template-columns: repeat(4, 75px);
+        gap: 10px;
+    }
+
+    .card {
+        width: 75px;
+        height: 105px;
+    }
+
+    /* Reducir tamaño de letras grandes e inputs (Game Over / Récords) */
+    .game-over-content h1, #new-record-modal h1 {
+        font-size: 2rem !important;
+    }
+    
+    .game-over-content p {
+        font-size: 1.2rem !important;
+    }
+    
+    .victory-message {
+        font-size: 1.2rem;
+        padding: 10px 20px;
+        white-space: normal;
+        width: 80%;
+    }
+    
+    #player-initials {
+        font-size: 1.5rem !important;
+        width: 80px !important;
+    }
+}

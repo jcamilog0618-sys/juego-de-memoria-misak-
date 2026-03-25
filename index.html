@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Juego de memoria de los misak</title>
+</head>
+<body>
+    <div class="main-layout">
+        <div class="game-section">
+            <div class="score-container">
+                <div class="timer-box">Tiempo: <span id="timer">30</span>s</div>
+                <div class="score-box">Puntos: <span id="score">0</span></div>
+                <div class="combo-box">Racha: x<span id="streak">0</span></div>
+            </div>
+            <div id="victory-message" class="victory-message">
+                felicidades por ganar eres un misak
+                <br>
+                <span id="final-score">Puntaje final: 0</span>
+            </div>
+            <div id="game-over" class="game-over-overlay">
+                <div class="game-over-content">
+                    <h1>GAME OVER</h1>
+                    <p>Se acabó el tiempo...</p>
+                    <button onclick="initializeGame()">Intentar de nuevo</button>
+                </div>
+            </div>
+            <div class="memory-game">
+             <!-- Aqui van a ir las cartas -->
+            </div>
+        </div>
+
+        <div class="leaderboard-section">
+            <h2>🏆 Récords</h2>
+            <ul id="leaderboard-list">
+                <!-- Se llena con JavaScript -->
+            </ul>
+        </div>
+    </div>
+
+    <!-- Modal de Nuevo Récord -->
+    <div id="new-record-modal" class="game-over-overlay">
+        <div class="game-over-content">
+            <h1 style="color: #ffd700; text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);">¡NUEVO RÉCORD!</h1>
+            <p style="font-size: 1.5rem;">Puntaje: <span id="record-score-display" style="font-weight:bold; color:#00ffcc;">0</span></p>
+            <p>Ingresa tus iniciales:</p>
+            <input type="text" id="player-initials" maxlength="3" placeholder="AAA" style="text-transform:uppercase; font-size: 2.5rem; width: 120px; text-align: center; margin: 15px; border-radius: 10px; border: 4px solid #42a5f5; outline: none; font-weight: bold; color: #2c3e50; background: rgba(255,255,255,0.9);">
+            <br>
+            <button onclick="saveHighScore()" style="background: #42a5f5;">Guardar Puntaje</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
